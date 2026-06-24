@@ -92,7 +92,8 @@ public class PayInvoiceService implements PayInvoiceUseCase {
                 invoice.getTaxpayerTin(),
                 invoice.getTaxType().toString(),
                 invoice.getTaxPeriod().toString(),
-                command.idempotencyKey()
+                command.idempotencyKey(),
+                command.invoiceNumber()
         );
 
         try {

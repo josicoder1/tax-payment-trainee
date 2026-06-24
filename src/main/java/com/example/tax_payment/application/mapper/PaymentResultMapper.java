@@ -29,6 +29,7 @@ public class PaymentResultMapper {
                 payment.getStatus().name(),
                 payment.getFailureReason(),
                 payment.getCreatedAt(),
+                payment.getInvoiceNumber(),
                 allocationResult
         );
     }
