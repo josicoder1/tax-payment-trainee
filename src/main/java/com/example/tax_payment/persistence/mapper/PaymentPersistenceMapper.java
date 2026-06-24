@@ -54,6 +54,10 @@ public class PaymentPersistenceMapper {
                 payment.getFailureReason()
         );
 
+        entity.setInvoiceNumber(
+                payment.getInvoiceNumber()
+        );
+
         return entity;
     }
 
@@ -68,7 +72,8 @@ public class PaymentPersistenceMapper {
                         entity.getTaxpayerId(),
                         entity.getTaxType(),
                         entity.getTaxPeriod(),
-                        entity.getIdempotencyKey()
+                        entity.getIdempotencyKey(),
+                        entity.getInvoiceNumber()
                 );
 
         payment.setId(entity.getId());
@@ -91,6 +96,10 @@ public class PaymentPersistenceMapper {
 
         payment.setFailureReason(
                 entity.getFailureReason()
+        );
+
+        payment.setInvoiceNumber(
+                entity.getInvoiceNumber()
         );
 
         return payment;

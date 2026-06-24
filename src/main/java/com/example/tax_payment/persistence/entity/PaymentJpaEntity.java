@@ -41,4 +41,6 @@ public class PaymentJpaEntity {
     private String failureReason;
 
     private String idempotencyKey;
+
+    private String invoiceNumber;
 }
