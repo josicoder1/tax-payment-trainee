@@ -10,6 +10,7 @@ public record PaymentResult(
         String failureReason,
         String message,
         Instant createdAt,
+        String invoiceNumber,
         AllocationResult allocation
 ) {
 }

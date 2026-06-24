@@ -47,8 +47,12 @@ public class PaymentController {
                 result.referenceNumber(),
                 result.status(),
                 result.failureReason(),
+
+                result.createdAt(),
+                result.invoiceNumber()
                 result.message(),
-                result.createdAt()
+             
+
 
         );
     }

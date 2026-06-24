@@ -20,22 +20,23 @@ public class Payment {
     private Instant createdAt;
     private String referenceNumber;
     private String failureReason;
+    private String invoiceNumber;
     // Setters (for reconstruction)
     // Getters
     String idempotencyKey;
     // added for audit
 
-    public Payment(Money amount, String taxpayerId, String taxType, String taxPeriod, String idempotencyKey) {
+    public Payment(Money amount, String taxpayerId, String taxType, String taxPeriod, String idempotencyKey, String invoiceNumber) {
         this.id = UUID.randomUUID();
         this.amount = amount;
         this.taxpayerId = taxpayerId;
         this.taxType = taxType;
         this.taxPeriod = taxPeriod;
         this.idempotencyKey = idempotencyKey;
+        this.invoiceNumber = invoiceNumber;
         this.status = PaymentStatus.PENDING;
         this.createdAt = Instant.now();
         this.referenceNumber = "REF-" + System.currentTimeMillis();
-
     }
 
     public void markSuccess() {

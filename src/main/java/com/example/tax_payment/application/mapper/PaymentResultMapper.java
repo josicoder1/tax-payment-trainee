@@ -30,6 +30,7 @@ public class PaymentResultMapper {
                 payment.getFailureReason(),
                 "Payment processed successfully",
                 payment.getCreatedAt(),
+                payment.getInvoiceNumber(),
                 allocationResult
         );
     }

@@ -13,7 +13,7 @@ import java.io.ByteArrayOutputStream;
 public class OpenPdfPaymentAdapter implements PaymentReceiptPdfPort {
 
     @Override
-    public byte[] generate(Payment payment, String invoiceNumber) {
+    public byte[] generate(Payment payment) {
 
         try (ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
 
@@ -25,8 +25,8 @@ public class OpenPdfPaymentAdapter implements PaymentReceiptPdfPort {
             document.add(new Paragraph("PAYMENT RECEIPT"));
             document.add(new Paragraph(" "));
 
-            if (invoiceNumber != null) {
-                document.add(new Paragraph("Invoice Number: " + invoiceNumber));
+            if (payment.getInvoiceNumber() != null) {
+                document.add(new Paragraph("Invoice Number: " + payment.getInvoiceNumber()));
             }
             document.add(new Paragraph("Payment ID: " + payment.getId()));
             document.add(new Paragraph("Reference: " + payment.getReferenceNumber()));
