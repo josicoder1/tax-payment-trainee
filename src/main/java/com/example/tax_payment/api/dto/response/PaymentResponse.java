@@ -13,6 +13,6 @@ public record PaymentResponse(
         String invoiceNumber
 
         String message,
-        Instant createdAt
+
 
 ) {}
