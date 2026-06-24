@@ -8,6 +8,11 @@ public record PaymentResponse(
         String referenceNumber,
         String status,
         String failureReason,
+
         Instant createdAt,
         String invoiceNumber
+
+        String message,
+        Instant createdAt
+
 ) {}
