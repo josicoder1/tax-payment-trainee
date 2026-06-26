@@ -10,9 +10,8 @@ public record PaymentResponse(
         String failureReason,
 
         Instant createdAt,
-        String invoiceNumber
-
-        String message,
+        String invoiceNumber,
+        String message
 
 
 ) {}

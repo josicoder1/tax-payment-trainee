@@ -86,6 +86,7 @@ public class PayInvoiceService implements PayInvoiceUseCase {
                     null,
                     "Payment already processed",
                     existingPayment.get().getCreatedAt(),
+                    null,
                     null
             );
         }
