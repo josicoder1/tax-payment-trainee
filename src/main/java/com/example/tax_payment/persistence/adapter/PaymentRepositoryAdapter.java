@@ -7,6 +7,7 @@ import com.example.tax_payment.persistence.repository.SpringDataPaymentRepositor
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -43,5 +44,16 @@ public class PaymentRepositoryAdapter
         return repository
                 .findByIdempotencyKey(idempotencyKey)
                 .map(mapper::toDomain);
+    }
+
+    @Override
+    public List<Payment> findSuccessfulPayments() {
+
+        return repository
+                .findByStatus("SUCCESS")
+                .stream()
+                .map(mapper::toDomain)
+                .toList();
+
     }
 }

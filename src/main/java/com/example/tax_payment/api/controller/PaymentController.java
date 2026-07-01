@@ -49,9 +49,9 @@ public class PaymentController {
                 result.failureReason(),
 
                 result.createdAt(),
-                result.invoiceNumber()
-                result.message(),
-             
+                result.invoiceNumber(),
+                result.message()
+
 
 
         );
